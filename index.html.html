@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lotrie Kadigue Clément — Exploitation des hydrocarbures & Bâtisseur numérique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root{
+    --bg-deep:#0A0E12;
+    --bg-deep-2:#0F141A;
+    --sand:#C87F4A;
+    --teal:#1F6F6B;
+    --rust:#8C4A2F;
+    --pulse:#F2B33D;
+    --text:#F4EFE6;
+    --text-muted:#9A9186;
+    --line:rgba(244,239,230,0.12);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg-deep);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    letter-spacing:-0.02em;
+  }
+  .mono{
+    font-family:'JetBrains Mono', monospace;
+    letter-spacing:0.02em;
+  }
+  a{color:inherit; text-decoration:none;}
+
+  /* ===== Background strata (fixed, subtle) ===== */
+  .strata-bg{
+    position:fixed; inset:0; z-index:0; pointer-events:none; opacity:0.5;
+  }
+  .strata-bg div{
+    position:absolute; left:0; right:0; height:1px;
+    background:linear-gradient(90deg, transparent, var(--line) 20%, var(--line) 80%, transparent);
+  }
+
+  /* ===== Core sample nav (signature element) ===== */
+  .core-nav{
+    position:fixed;
+    left:0; top:0; bottom:0;
+    width:56px;
+    z-index:100;
+    display:flex;
+    flex-direction:column;
+    border-right:1px solid var(--line);
+    background:var(--bg-deep-2);
+  }
+  .core-layer{
+    flex:1;
+    position:relative;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:flex 0.4s ease, filter 0.3s ease;
+  }
+  .core-layer:hover{ filter:brightness(1.35); }
+  .core-layer.active{ flex:1.6; }
+  .core-layer .depth-label{
+    font-size:9px;
+    color:rgba(10,14,18,0.55);
+    writing-mode:vertical-rl;
+    text-orientation:mixed;
+    font-weight:500;
+  }
+  .core-layer:nth-child(1){ background:var(--sand); }
+  .core-layer:nth-child(2){ background:var(--teal); }
+  .core-layer:nth-child(3){ background:var(--rust); }
+  .core-layer:nth-child(4){ background:var(--pulse); }
+  .core-caption{
+    position:absolute; bottom:14px; left:0; right:0;
+    text-align:center; font-size:8px; color:var(--text-muted);
+    writing-mode:vertical-rl;
+    text-orientation:mixed;
+  }
+
+  main{ margin-left:56px; position:relative; z-index:1; }
+
+  section{
+    min-height:100vh;
+    padding:100px 8vw;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+
+  /* ===== HERO ===== */
+  .hero{ min-height:100vh; }
+  .eyebrow{
+    color:var(--pulse);
+    font-size:12px;
+    text-transform:uppercase;
+    margin-bottom:20px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{
+    content:''; width:24px; height:1px; background:var(--pulse);
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 7vw, 5.5rem);
+    line-height:0.98;
+    margin-bottom:24px;
+  }
+  .hero h1 span{ color:var(--sand); }
+  .hero .role{
+    font-size:clamp(1rem, 2vw, 1.3rem);
+    color:var(--text-muted);
+    max-width:640px;
+    margin-bottom:40px;
+  }
+  .seismic{
+    width:min(680px, 90vw);
+    height:70px;
+  }
+  .seismic path{
+    fill:none;
+    stroke:var(--pulse);
+    stroke-width:2;
+    stroke-dasharray:1400;
+    stroke-dashoffset:1400;
+    animation:draw 2.4s ease forwards 0.4s;
+  }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+
+  .coords{
+    position:absolute; bottom:40px; right:8vw;
+    font-size:11px; color:var(--text-muted);
+  }
+
+  /* ===== SECTION HEADERS ===== */
+  .sec-head{
+    display:flex; align-items:baseline; gap:16px; margin-bottom:48px;
+  }
+  .sec-num{ color:var(--sand); font-size:13px; }
+  .sec-head h2{ font-size:clamp(1.8rem, 4vw, 2.8rem); }
+
+  /* ===== ABOUT ===== */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:60px;
+    max-width:1100px;
+  }
+  .about-grid p{ color:#D9D2C4; margin-bottom:18px; font-size:1.05rem; }
+  .about-grid p strong{ color:var(--text); }
+  .fact-list{ border-top:1px solid var(--line); }
+  .fact{
+    display:flex; justify-content:space-between;
+    padding:16px 0; border-bottom:1px solid var(--line);
+    font-size:0.92rem;
+  }
+  .fact span:first-child{ color:var(--text-muted); }
+
+  /* ===== SKILLS ===== */
+  .skills-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:50px; max-width:1100px;
+  }
+  .skill-col h3{
+    font-size:1rem; color:var(--pulse); margin-bottom:22px;
+    text-transform:uppercase; letter-spacing:0.05em;
+  }
+  .skill-item{
+    padding:16px 0; border-bottom:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .skill-item i{ color:var(--sand); width:20px; }
+  .skill-item .name{ display:flex; align-items:center; gap:12px; }
+  .skill-bar{ width:90px; height:3px; background:var(--line); position:relative; }
+  .skill-bar::after{
+    content:''; position:absolute; left:0; top:0; height:100%;
+    background:var(--teal); width:var(--w);
+  }
+
+  /* ===== PROJECTS ===== */
+  .project-card{
+    border:1px solid var(--line);
+    background:var(--bg-deep-2);
+    padding:40px;
+    max-width:780px;
+    position:relative;
+    overflow:hidden;
+  }
+  .project-card::before{
+    content:''; position:absolute; left:0; top:0; bottom:0; width:4px;
+    background:linear-gradient(var(--sand), var(--teal), var(--rust));
+  }
+  .project-tag{
+    display:inline-block; font-size:11px; padding:4px 10px;
+    border:1px solid var(--line); border-radius:20px; margin:0 8px 8px 0;
+    color:var(--text-muted);
+  }
+  .project-card h3{ font-size:1.8rem; margin:16px 0 12px 0; }
+  .project-card p{ color:#D9D2C4; margin-bottom:24px; }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:12px 24px; background:var(--sand); color:var(--bg-deep);
+    font-weight:600; font-size:0.9rem; border-radius:4px;
+    transition:transform 0.2s ease;
+  }
+  .btn:hover{ transform:translateX(4px); }
+  .project-more{ margin-top:30px; color:var(--text-muted); font-size:0.9rem; }
+
+  /* ===== CONTACT ===== */
+  .contact-links{ display:flex; flex-direction:column; gap:2px; max-width:600px; }
+  .contact-link{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:26px 0; border-bottom:1px solid var(--line);
+    font-size:clamp(1.1rem, 2.5vw, 1.6rem);
+    transition:color 0.2s ease, padding-left 0.2s ease;
+  }
+  .contact-link:hover{ color:var(--pulse); padding-left:10px; }
+  .contact-link i{ font-size:1.1rem; color:var(--text-muted); }
+  footer{
+    padding:30px 8vw; color:var(--text-muted); font-size:12px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  @media (max-width:760px){
+    .core-nav{ width:36px; }
+    main{ margin-left:36px; }
+    section{ padding:70px 6vw; }
+    .about-grid, .skills-grid{ grid-template-columns:1fr; }
+    .coords{ display:none; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
+    .seismic path{ stroke-dashoffset:0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="strata-bg" id="strataBg"></div>
+
+<nav class="core-nav" id="coreNav">
+  <div class="core-layer active" data-target="hero"><span class="depth-label">ACCUEIL</span></div>
+  <div class="core-layer" data-target="about"><span class="depth-label">FORMATION</span></div>
+  <div class="core-layer" data-target="skills"><span class="depth-label">COMPÉTENCES</span></div>
+  <div class="core-layer" data-target="projects"><span class="depth-label">PROJETS</span></div>
+</nav>
+
+<main>
+
+  <section class="hero" id="hero">
+    <div class="eyebrow mono">CARNET DE TERRAIN — N'DJAMENA, TCHAD</div>
+    <h1>LOTRIE KADIGUE<br><span>CLÉMENT</span></h1>
+    <p class="role">Étudiant en Exploitation des Hydrocarbures à l'INSPEM (Mao, Tchad) — j'apprends le forage et l'exploitation pétrolière le jour, et je construis des outils numériques pour les éleveurs et agriculteurs tchadiens le soir.</p>
+    <svg class="seismic" viewBox="0 0 680 70" preserveAspectRatio="none">
+      <path d="M0,35 L60,35 L75,10 L90,60 L105,35 L160,35 L175,20 L190,50 L205,35 L280,35 L300,5 L320,65 L340,35 L420,35 L435,22 L450,48 L465,35 L560,35 L578,12 L596,58 L614,35 L680,35"/>
+    </svg>
+    <div class="coords mono">13.45° N · 14.15° E — Licence Pro. Exploitation des Hydrocarbures</div>
+  </section>
+
+  <section id="about">
+    <div class="sec-head reveal">
+      <span class="sec-num mono">00 / FORMATION</span>
+      <h2>Sous la surface</h2>
+    </div>
+    <div class="about-grid reveal">
+      <div>
+        <p>Je suis étudiant en <strong>Licence Professionnelle en Exploitation des Hydrocarbures</strong> à l'INSPEM (Institut National Supérieur de Pétrole de Mao). J'y apprends les techniques de forage et d'exploitation pétrolière — comment on atteint, extrait et gère les gisements d'hydrocarbures, du puits jusqu'à la production.</p>
+        <p>Mais ce qui m'intéresse vraiment, c'est de mettre cette même rigueur au service de problèmes très concrets ici, au Tchad — en particulier l'élevage et l'agriculture. C'est ce qui m'a poussé à apprendre à coder et à construire <strong>KADIGUI</strong>, une application pour aider les éleveurs et agriculteurs à gérer leur activité, même sans connexion internet.</p>
+      </div>
+      <div class="fact-list">
+        <div class="fact"><span>Établissement</span><span>INSPEM, Mao</span></div>
+        <div class="fact"><span>Filière</span><span>Exploitation des Hydrocarbures</span></div>
+        <div class="fact"><span>Terrain</span><span>Tchad</span></div>
+        <div class="fact"><span>À côté des cours</span><span>Développement web</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head reveal">
+      <span class="sec-num mono">01 / COMPÉTENCES</span>
+      <h2>Deux terrains, une méthode</h2>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-col">
+        <h3><i class="fa-solid fa-oil-well"></i> Forage &amp; Exploitation</h3>
+        <div class="skill-item"><span class="name">Techniques de forage</span><div class="skill-bar" style="--w:80%"></div></div>
+        <div class="skill-item"><span class="name">Exploitation des gisements</span><div class="skill-bar" style="--w:70%"></div></div>
+        <div class="skill-item"><span class="name">Sécurité HSE sur site</span><div class="skill-bar" style="--w:65%"></div></div>
+        <div class="skill-item"><span class="name">Production pétrolière</span><div class="skill-bar" style="--w:65%"></div></div>
+      </div>
+      <div class="skill-col">
+        <h3><i class="fa-solid fa-code"></i> Développement</h3>
+        <div class="skill-item"><span class="name">HTML / CSS</span><div class="skill-bar" style="--w:75%"></div></div>
+        <div class="skill-item"><span class="name">JavaScript</span><div class="skill-bar" style="--w:65%"></div></div>
+        <div class="skill-item"><span class="name">Applications web (PWA)</span><div class="skill-bar" style="--w:60%"></div></div>
+        <div class="skill-item"><span class="name">Git / GitHub</span><div class="skill-bar" style="--w:70%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head reveal">
+      <span class="sec-num mono">02 / PROJETS</span>
+      <h2>Ce que je construis</h2>
+    </div>
+    <div class="project-card reveal">
+      <div>
+        <span class="project-tag">PWA</span>
+        <span class="project-tag">Fonctionne hors-ligne</span>
+        <span class="project-tag">Élevage &amp; Agriculture</span>
+      </div>
+      <h3>KADIGUI</h3>
+      <p>Une application web progressive pensée pour les éleveurs et agriculteurs tchadiens, y compris en zone nomade sans connexion stable. Suivi du bétail, gestion des finances, conseils agricoles — le tout dans une interface pensée pour le Tchad.</p>
+      <a class="btn" href="https://lotrikadiguiclement484-netizen.github.io/kadigui/" target="_blank" rel="noopener">
+        Voir le site en ligne <i class="fa-solid fa-arrow-up-right-from-square"></i>
+      </a>
+    </div>
+    <p class="project-more reveal">D'autres projets seront ajoutés ici au fil de mon apprentissage.</p>
+  </section>
+
+  <section id="contact">
+    <div class="sec-head reveal">
+      <span class="sec-num mono">03 / CONTACT</span>
+      <h2>Me joindre</h2>
+    </div>
+    <div class="contact-links reveal">
+      <a class="contact-link" href="mailto:lotrikadiguiclement484@gmail.com">
+        <span>lotrikadiguiclement484@gmail.com</span>
+        <i class="fa-solid fa-envelope"></i>
+      </a>
+      <a class="contact-link" href="https://wa.me/23563795457" target="_blank" rel="noopener">
+        <span>+235 63 79 54 57 (WhatsApp)</span>
+        <i class="fa-brands fa-whatsapp"></i>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Lotrie Kadigue Clément — Tchad</span>
+    <span class="mono">FIN DE CAROTTE</span>
+  </footer>
+
+</main>
+
+<script>
+  // Core sample nav: click to scroll + active state
+  const layers = document.querySelectorAll('.core-layer');
+  const sections = ['hero','about','skills','projects'].map(id => document.getElementById(id));
+
+  layers.forEach(layer => {
+    layer.addEventListener('click', () => {
+      document.getElementById(layer.dataset.target).scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        layers.forEach(l => l.classList.remove('active'));
+        const match = document.querySelector(`.core-layer[data-target="${entry.target.id}"]`);
+        if(match) match.classList.add('active');
+      }
+    });
+  }, {threshold:0.5});
+  sections.forEach(s => s && observer.observe(s));
+
+  // Reveal on scroll
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){ entry.target.classList.add('in'); }
+    });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // Background strata lines
+  const bg = document.getElementById('strataBg');
+  for(let i=0;i<14;i++){
+    const line = document.createElement('div');
+    line.style.top = (i*7.2)+'%';
+    bg.appendChild(line);
+  }
+</script>
+
+</body>
+</html>
